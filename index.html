@@ -470,7 +470,7 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
         </div>
       </section>
       <div class="pb-tsgrid" data-draw="cronoTeachers" data-source="cronograma compromissos retakes"></div>
-      <p class="pb-psub">Geovanna, Ana Clara e Carol não têm aulas na semana de recuperação. Nos retakes de sexta dos Junior Starter, o aluno faz em um dos dois horários.</p>
+      <p class="pb-psub">Geovanna, Ana Clara e Carol não têm aulas na semana de recuperação.</p>
     </div>
   </main>
 </div>
@@ -1072,9 +1072,9 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
     const b = comp.filter((r) => r.teacher === teacher).map((r) => ({ k: 'comp', dia: r.dia, data: r.data, hora: r.hora, fim: r.fim, descricao: r.descricao, tipo: r.tipo }));
     return a.concat(b).sort((x, y) => x.data.localeCompare(y.data) || x.hora.localeCompare(y.hora));
   };
-  PB.agendaNodes = (teacher, rets, cron, comp) => {
+  PB.agendaNodes = (teacher, rets, cron, comp, semSexta) => {
     const mk = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-    const items = PB.agendaItems(teacher, cron, comp);
+    const items = PB.agendaItems(teacher, cron, comp).filter((x) => !semSexta || x.dia !== 'Sexta');
     const out = []; let dia = '';
     items.forEach((it) => {
       if (it.dia !== dia) { dia = it.dia; out.push(mk('div', PB.DIAS[it.dia] || it.dia, 'pb-aday')); }
@@ -1125,10 +1125,10 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
       sec.dataset.teacher = t;
       const head = mk('div', null, 'pb-tshead');
       const av = mk('span', null, 'pb-av'); PB.avatar(av, t);
-      const n = c.data.filter((x) => x.teacher === t).length;
+      const n = c.data.filter((x) => x.teacher === t && x.dia !== 'Sexta').length;
       const info = mk('div'); info.append(mk('div', t, 'pb-tname'), mk('div', n + (n === 1 ? ' aula' : ' aulas') + ' na recuperação', 'pb-tstat'));
       head.append(av, info);
-      sec.append(head, ...PB.agendaNodes(t, r.data, c.data, m.data));
+      sec.append(head, ...PB.agendaNodes(t, r.data, c.data, m.data, true));
       sec.hidden = !!PB.ct && t !== PB.ct;
       return sec;
     }));
