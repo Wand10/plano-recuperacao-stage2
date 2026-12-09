@@ -332,8 +332,19 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
 /* Alunos dentro do compromisso */
 .pb-star { color: #f5b300; font-size: 15px; line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.08); }
 .pb-cturmas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
-.pb-cturmas span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eef4fb; color: #12307a; border: 1px solid rgba(18,48,122,.12); }
-.pb-cturmas span b { color: #16a34a; margin-left: 4px; }
+.pb-cturmas button { font: inherit; cursor: pointer; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #eef4fb; color: #12307a; border: 1px solid rgba(18,48,122,.12); }
+.pb-cturmas button:hover { border-color: #86efac; }
+.pb-cturmas button.on { background: #dcfce7; border-color: #22c55e; }
+.pb-cacc { border: 1px solid rgba(18,48,122,.12); border-radius: 12px; padding: 4px 10px; background: #f8fbff; }
+.pb-cacc.open { padding-bottom: 12px; }
+.pb-cacc h3 { margin: 0; }
+.pb-chead { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 8px; align-items: baseline; padding: 8px 2px; cursor: pointer; font-size: 14px; font-weight: 700; color: #12307a; }
+.pb-chead small { font-weight: 500; color: #5b6b88; font-size: 12px; }
+.pb-chead em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: #16a34a; }
+.pb-chead:focus-visible { outline: 2px solid #86efac; border-radius: 6px; }
+.pb-cacc .pb-caret { display: inline-block; transition: transform .15s; color: #5b6b88; }
+.pb-cacc.open .pb-caret { transform: rotate(90deg); }
+.pb-cturmas button b { color: #16a34a; margin-left: 4px; }
 .pb-comp { display: grid; gap: 14px; }
 .pb-cgroup h3 { margin: 0 0 8px; font-size: 14px; color: #12307a; display: flex; gap: 8px; align-items: baseline; }
 .pb-cgroup h3 small { font-weight: 500; color: #5b6b88; font-size: 12px; }
@@ -599,7 +610,7 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
           <h2>Alunos dentro do compromisso</h2>
           <span class="pb-count" data-draw="compCount" data-source="aprovados">—</span>
         </div>
-        <p class="pb-psub">Alunos aprovados com nota 8,5 ou mais no Stage 2. Cada estrela é um aluno.</p>
+        <p class="pb-psub">Alunos aprovados com nota 8,5 ou mais no Stage 2. Cada estrela é um aluno. Clique numa turma para ver os alunos.</p>
         <div class="pb-ctbar" role="group" aria-label="Organizar lista">
           <button type="button" class="pb-ctbtn pb-cmode on" data-mode="turma">Por turma</button>
           <button type="button" class="pb-ctbtn pb-cmode" data-mode="nota">Por nota</button>
@@ -1180,7 +1191,17 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
     const rows = compRows(); if (!rows) return;
     const om = ordemTurma();
     const by = d3.rollups(rows, (v) => v.length, (r) => r.turma).sort((a, b) => (om[a[0]] || 99) - (om[b[0]] || 99));
-    el.replaceChildren(...by.map(([t, n]) => { const s = mkEl('span', t); s.append(mkEl('b', '★ ' + n)); return s; }));
+    PB.copen = PB.copen || {};
+    el.replaceChildren(...by.map(([t, n]) => {
+      const s = mkEl('button', t, PB.copen[t] ? 'on' : ''); s.type = 'button'; s.append(mkEl('b', '★ ' + n));
+      s.setAttribute('aria-pressed', PB.copen[t] ? 'true' : 'false');
+      s.onclick = () => {
+        if (PB.cmode !== 'turma') { PB.cmode = 'turma'; document.querySelectorAll('.pb-cmode').forEach((x) => x.classList.toggle('on', x.dataset.mode === 'turma')); }
+        PB.copen[t] = !PB.copen[t]; dash.draw('compResumo'); dash.draw('compLista');
+        if (PB.copen[t]) { const g = document.querySelector('.pb-cgroup[data-turma="' + encodeURIComponent(t) + '"]'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      };
+      return s;
+    }));
   });
   dash.draw('compLista', (el) => {
     const rows = compRows();
@@ -1200,10 +1221,15 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
     }
     const om = ordemTurma();
     const groups = d3.groups(rows, (r) => r.turma).sort((a, b) => (om[a[0]] || 99) - (om[b[0]] || 99));
+    PB.copen = PB.copen || {};
     el.replaceChildren(...groups.map(([t, v]) => {
-      const g = mkEl('div', null, 'pb-cgroup'); const h = mkEl('h3', t);
-      h.append(mkEl('small', `${v.length} ${v.length === 1 ? 'aluno' : 'alunos'} ★`));
-      const grid = mkEl('div', null, 'pb-cgrid'); grid.append(...v.sort(byNota).map((r) => card(r, false)));
+      const open = !!PB.copen[t];
+      const g = mkEl('div', null, 'pb-cgroup pb-cacc' + (open ? ' open' : '')); g.dataset.turma = encodeURIComponent(t);
+      const h = mkEl('h3'); const hb = mkEl('button', null, 'pb-chead'); hb.type = 'button'; hb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hb.append(mkEl('span', '▸', 'pb-caret'), mkEl('span', t), mkEl('small', `${v.length} ${v.length === 1 ? 'aluno' : 'alunos'} ★`), mkEl('em', open ? 'Fechar' : 'Ver alunos'));
+      hb.onclick = () => { PB.copen[t] = !PB.copen[t]; dash.draw('compResumo'); dash.draw('compLista'); };
+      h.append(hb);
+      const grid = mkEl('div', null, 'pb-cgrid'); grid.hidden = !open; grid.append(...v.sort(byNota).map((r) => card(r, false)));
       g.append(h, grid); return g;
     }));
   });
