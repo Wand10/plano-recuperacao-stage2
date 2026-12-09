@@ -6,7 +6,7 @@
 <title>Plano de Recuperação – 2º Semestre 2026 · Stage 2</title>
 <style>
 :root { --font-anthropic-sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
-html, body { margin: 0; background: #060b1a; }
+html, body { margin: 0; background: #eef4fb; }
 body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
 </style>
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -185,6 +185,14 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
 .pb-evstud { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .pb-chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .pb-evnone { font-size: 11px; color: var(--mu); margin-top: 5px; }
+.pb-trow { cursor: pointer; }
+.pb-trow:hover td { background: rgba(255, 255, 255, .04); }
+.pb-trow.open td { background: rgba(255, 255, 255, .06); }
+.pb-caret { display: inline-block; width: 12px; color: var(--cyan); transition: transform .15s; }
+.pb-trow.open .pb-caret { transform: rotate(90deg); }
+.pb-tdet td { white-space: normal; background: rgba(0, 0, 0, .18); padding: 10px 12px 12px 24px; }
+.pb-tdlab { font-size: 11.5px; color: var(--mu); }
+.pb-tdok { font-size: 12px; color: var(--cyan); margin-top: 8px; }
 .pb-aday { font-size: 11.5px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
 .pb-search { display: flex; align-items: center; gap: 10px; background: rgba(5, 8, 30, .6); border: 1px solid var(--line); border-radius: 12px; padding: 4px 6px 4px 14px; transition: border-color .2s, box-shadow .2s; }
 .pb-search:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px rgba(134, 239, 172, .3); }
@@ -251,6 +259,74 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
 .pb-tsched { border-radius: 18px; }
 .pb-ev2 { border-radius: 12px; background: rgba(6, 12, 28, .55); }
 @media (max-width: 560px) { .pb-nav span, .pb-sec, .pb-bt, .pb-promo { display: none; } .pb-nav { width: 40px; padding: 0; justify-content: center; } .pb-brand { border: 0; padding: 0; margin: 0; } .pb-spark { display: none; } }
+
+/* ===== Fundo branco (aprovado 09/12) ===== */
+.pb { --hi: #0f1f3d; --tx: #1b2a4a; --mu: #5b6b88; --line: rgba(18, 48, 122, .12); --panel: #ffffff; --cyan: #22c55e;
+  color: var(--tx); border: 1px solid rgba(18, 48, 122, .10);
+  background:
+    radial-gradient(640px 360px at 100% 0%, rgba(134, 239, 172, .35), transparent 62%),
+    radial-gradient(700px 460px at 0% 100%, rgba(96, 165, 250, .18), transparent 60%),
+    radial-gradient(circle, rgba(18, 48, 122, .07) 1px, transparent 1.6px) 0 0 / 38px 38px,
+    linear-gradient(180deg, #f7faff, #eef4fb); }
+.pb-side { background: linear-gradient(180deg, #12307a, #0b1f52); border-right: 0; }
+.pb-side .pb-bt b { color: #fff; } .pb-side .pb-bt span { color: #b9c8ea; }
+.pb-sec { color: #7f95c4; }
+.pb-nav { color: #c4d1f0; }
+.pb-nav:hover { color: #fff; background: rgba(134, 239, 172, .10); }
+.pb-nav.on { color: #fff; }
+.pb-brand { border-bottom-color: rgba(255, 255, 255, .12); }
+.pb-promo { background: linear-gradient(160deg, rgba(134, 239, 172, .22), rgba(255, 255, 255, .06)); border-color: rgba(134, 239, 172, .3); }
+.pb-title { background: linear-gradient(90deg, #12307a, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pb-eyebrow { color: #16a34a; }
+.pb-lede { color: #3c4c6b; } .pb-lede b { color: var(--hi); }
+.pb-fgroup { color: var(--hi); }
+.pb-seg { background: #fff; border-color: var(--line); }
+.pb-seg button { color: var(--mu); } .pb-seg button:hover { color: var(--hi); }
+.pb-seg button.on { color: #fff; background: linear-gradient(135deg, #12307a, #2f5bd3); box-shadow: 0 4px 12px rgba(18, 48, 122, .25); }
+.pb-sel { color: var(--hi); background-color: #fff; border-color: rgba(18, 48, 122, .18);
+  background-image: linear-gradient(45deg, transparent 50%, #12307a 50%), linear-gradient(135deg, #12307a 50%, transparent 50%); }
+.pb-sel option { background: #fff; color: var(--hi); }
+.pb-clear:hover { color: var(--hi); }
+.pb-panel, .pb-kpi { background: #fff; border: 1px solid rgba(18, 48, 122, .08); box-shadow: 0 1px 2px rgba(15, 31, 61, .04), 0 10px 28px rgba(18, 48, 122, .08); }
+.pb-kpi:hover { border-color: rgba(34, 197, 94, .45); }
+.pb-kval { color: var(--hi); text-shadow: none; }
+.pb-klab { color: #3c4c6b; }
+.pb-panel h2 { color: var(--hi); }
+.pb-t { fill: #3c4c6b; }
+.pb-table th { background: #f1f5fb; color: var(--mu); }
+.pb-table td { color: var(--tx); border-bottom-color: rgba(18, 48, 122, .07); }
+.pb-meter { background: rgba(18, 48, 122, .08); }
+.pb-b-critica { background: rgba(220, 38, 38, .10); color: #b91c1c; box-shadow: inset 0 0 0 1px rgba(220, 38, 38, .35); }
+.pb-b-atencao { background: rgba(245, 158, 11, .12); color: #a35a00; box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .4); }
+.pb-b-perto { background: rgba(34, 197, 94, .12); color: #15803d; box-shadow: inset 0 0 0 1px rgba(34, 197, 94, .4); }
+.pb-day, .pb-scard, .pb-ev2 { background: #f6f9fe; border-color: rgba(18, 48, 122, .10); }
+.pb-ev { background: #f6f9fe; }
+.pb-dname, .pb-evt, .pb-evturma, .pb-tname, .pb-prof-name, .pb-stitle, .pb-sline b { color: var(--hi); }
+.pb-evwhat, .pb-sline, .pb-foot summary { color: #3c4c6b; }
+.pb-evtag { color: #a35a00; }
+.pb-tabs { border-bottom-color: rgba(18, 48, 122, .12); }
+.pb-tabs button:hover { color: var(--hi); }
+.pb-tabs button.on { color: var(--hi); border-bottom-color: #22c55e; text-shadow: none; }
+.pb-tcard { background: #fff; color: var(--tx); }
+.pb-tcard.on { background: rgba(134, 239, 172, .14); border-color: #22c55e; box-shadow: 0 0 0 1px #22c55e; }
+.pb-tstat b { color: #15803d; } .pb-tstat i { color: #d6335a; }
+.pb-ctbtn { background: #fff; color: var(--mu); }
+.pb-ctbtn:hover { color: var(--hi); border-color: #22c55e; }
+.pb-ctbtn.on { color: #0b3d1f; background: #bbf7d0; border-color: #22c55e; box-shadow: none; }
+.pb-search { background: #fff; border-color: rgba(18, 48, 122, .14); box-shadow: 0 6px 18px rgba(18, 48, 122, .06); }
+.pb-search:focus-within { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(134, 239, 172, .45); }
+.pb-q { color: var(--hi); }
+.pb-qclear:hover { color: var(--hi); }
+.pb-mark { background: #bbf7d0; color: var(--hi); }
+.pb-aday { color: #16a34a; }
+.pb-caret { color: #16a34a; }
+.pb-trow:hover td { background: rgba(134, 239, 172, .10); }
+.pb-trow.open td { background: rgba(134, 239, 172, .16); }
+.pb-tdet td { background: #f6f9fe; }
+.pb-tdok { color: #15803d; }
+.pb-evpill { filter: saturate(1.2) brightness(.8); }
+.pb-ctlegend, .pb-psub { color: var(--mu); }
+.pb-tb { fill: var(--hi); } [data-draw="chartTeachers"] .pb-tb { fill: #fff; }
 
 </style>
 
@@ -460,7 +536,7 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
       <div class="pb-prof-grid">
         <section class="pb-panel" id="pb-prof-turmas">
           <h2>Turmas do teacher</h2>
-          <p class="pb-psub">Aprovados e alunos em retake em cada turma.</p>
+          <p class="pb-psub">Aprovados e alunos em retake em cada turma. Toque numa turma para ver os alunos.</p>
           <div class="pb-tablewrap">
             <table class="pb-table" data-source="teacher_turmas" data-row-key="turma">
               <thead><tr>
@@ -468,7 +544,7 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
                 <th data-field="aprovados" class="pb-num">Aprovados</th>
                 <th data-field="retakes" class="pb-num">Retake</th>
               </tr></thead>
-              <tbody data-draw="profTurmas"></tbody>
+              <tbody data-draw="profTurmas" data-source="teacher_turmas retakes"></tbody>
             </table>
           </div>
         </section>
@@ -530,7 +606,7 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
   PB.int = L.format(',d');
   PB.pct = (v) => L.format('.1f')(v) + '%';
   PB.nota = L.format('.2f');
-  PB.c = { blue: '#60a5fa', blue2: '#93c5fd', cyan: '#86efac', pink: '#2f5bd3', purple: '#22c55e', amber: '#ffb547', red: '#ff4d6d', grid: 'rgba(140,180,255,.14)', mu: '#9fb4d6' };
+  PB.c = { blue: '#60a5fa', blue2: '#2f5bd3', cyan: '#86efac', pink: '#2f5bd3', purple: '#22c55e', amber: '#ffb547', red: '#ff4d6d', grid: 'rgba(18,48,122,.10)', mu: '#5b6b88' };
   PB.act = { 'Test Mapping': PB.c.cyan, 'Super Review': PB.c.purple, 'Recuperação de conteúdo': PB.c.blue, 'Retake': PB.c.pink };
   PB.faixa = (n) => n < 5 ? 'critica' : n < 6 ? 'atencao' : 'perto';
   PB.faixaNome = { critica: 'Nota crítica', atencao: 'Atenção', perto: 'Perto da média' };
@@ -837,7 +913,7 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
     el.replaceChildren();
     const W = el.clientWidth, rowH = 62, H = rows.length * rowH;
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
-    const gA = grad(svg, 'pbBarA', { c: '#22c55e' }, { c: '#bbf7d0' }), gR = grad(svg, 'pbBarR', { c: '#1e3a8a' }, { c: '#3b82f6' });
+    const gA = grad(svg, 'pbBarA', { c: '#15803d' }, { c: '#4ade80' }), gR = grad(svg, 'pbBarR', { c: '#1e3a8a' }, { c: '#3b82f6' });
     const left = Math.ceil(measure(svg, rows.map((r) => r.teacher), 'pb-t')) + 12;
     const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.aprovados, r.retakes)) || 1]).range([left, W - 6]);
     const tip = tipFor(el), p = PB.p();
@@ -890,13 +966,13 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
     const tip = tipFor(el);
     svg.selectAll('circle').data(rows).join('circle')
       .attr('cx', (d) => d.cx).attr('cy', (d) => base - d.lvl * (2 * r + 2)).attr('r', r)
-      .style('fill', (d) => PB.faixaCor[PB.faixa(d.n)]).style('stroke', '#041530').style('stroke-width', 1.5).style('cursor', 'pointer')
+      .style('fill', (d) => PB.faixaCor[PB.faixa(d.n)]).style('stroke', '#ffffff').style('stroke-width', 1.5).style('cursor', 'pointer')
       .style('filter', (d) => `drop-shadow(0 0 4px ${PB.faixaCor[PB.faixa(d.n)]}aa)`)
       .on('mousemove', (ev, d) => tip.show(ev, d.aluno, [`Nota ${PB.nota(d.n)}`, `${d.turma} · Teacher ${d.teacher}`]))
       .on('mouseleave', () => tip.hide());
     rows.filter((d) => d.n < 5).forEach((d, i) => {
       const cy = base - d.lvl * (2 * r + 2);
-      svg.append('text').attr('class', 'pb-tb').style('fill', '#ff8fa3')
+      svg.append('text').attr('class', 'pb-tb').style('fill', '#d6335a')
         .attr('x', d.cx + (i % 2 ? -r - 4 : r + 4)).attr('text-anchor', i % 2 ? 'end' : 'start')
         .attr('y', cy - r - 6 - (i % 2) * 14).text(`${d.aluno.split(' ')[0]} ${PB.nota(d.n)}`);
     });
@@ -987,19 +1063,41 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
     PB.avatar(el, prof);
   });
   dash.draw('profTurmas', (tb) => {
-    const d = dash.data('teacher_turmas');
-    if (d.status === 'loading') return;
+    const d = dash.data('teacher_turmas'), rt = dash.data('retakes');
+    if (d.status === 'loading' || rt.status === 'loading') return;
     const one = (msg) => { const tr = mkEl('tr'); const td = mkEl('td', msg, 'pb-empty'); td.colSpan = 3; tr.append(td); tb.replaceChildren(tr); };
     if (d.status !== 'ok') return one(d.status === 'error' ? 'Não foi possível carregar as turmas.' : '—');
     if (!d.data.length) return one('Nenhuma turma registrada para este teacher.');
-    tb.replaceChildren(...d.data.map((r) => {
-      const tr = mkEl('tr');
+    const prof = (dash.params() || {}).prof || '';
+    const rets = rt.status === 'ok' ? rt.data : [];
+    const out = [];
+    d.data.forEach((r) => {
+      const tr = mkEl('tr', null, 'pb-trow');
       tr.dataset.key = encodeURIComponent(r.turma);
+      tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-expanded', 'false');
       const ret = mkEl('td', String(r.retakes), 'pb-num');
-      if (r.retakes > 0) { ret.style.color = '#ff8fa3'; ret.style.fontWeight = '700'; }
-      tr.append(mkEl('td', r.turma), mkEl('td', r.aprovados == null ? 'Não informado' : String(r.aprovados), 'pb-num'), ret);
-      return tr;
-    }));
+      if (r.retakes > 0) { ret.style.color = '#d6335a'; ret.style.fontWeight = '700'; }
+      const tdT = mkEl('td'); tdT.append(mkEl('span', '▸', 'pb-caret'), document.createTextNode(' ' + r.turma));
+      tr.append(tdT, mkEl('td', r.aprovados == null ? 'Não informado' : String(r.aprovados), 'pb-num'), ret);
+      const ok = prof + '|' + r.turma; PB.openT = PB.openT || {};
+      const det = mkEl('tr', null, 'pb-tdet'); det.hidden = !PB.openT[ok];
+      if (PB.openT[ok]) { tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true'); }
+      const td = mkEl('td'); td.colSpan = 3;
+      const al = rets.filter((x) => x.teacher === prof && x.turma === r.turma).sort((a, b) => +a.nota - +b.nota);
+      if (al.length) {
+        td.append(mkEl('div', 'Em retake', 'pb-tdlab'));
+        const box = mkEl('div', null, 'pb-evstud');
+        al.forEach((x) => box.append(mkEl('span', x.aluno + ' · ' + PB.nota(+x.nota), 'pb-chip pb-b-' + PB.faixa(+x.nota))));
+        td.append(box);
+      } else td.append(mkEl('div', 'Nenhum aluno em retake nesta turma. 🎉', 'pb-tdlab'));
+      if (r.aprovados) td.append(mkEl('div', `✓ ${r.aprovados} aprovado${r.aprovados === 1 ? '' : 's'} (os nomes dos aprovados ainda não foram cadastrados)`, 'pb-tdok'));
+      det.append(td);
+      const toggle = () => { const open = det.hidden; det.hidden = !open; PB.openT[ok] = open; tr.classList.toggle('open', open); tr.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      tr.addEventListener('click', toggle);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      out.push(tr, det);
+    });
+    tb.replaceChildren(...out);
   });
   dash.draw('profTabela', (tb) => {
     const d = dash.data('retakes');
