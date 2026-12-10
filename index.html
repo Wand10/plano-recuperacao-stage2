@@ -359,10 +359,13 @@ body { padding: 12px; min-height: 100vh; box-sizing: border-box; }
 
 /* Resultados do retake */
 .pb-rkpis { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
-.pb-rk { padding: 10px 16px; border-radius: 12px; background: #f8fbff; border: 1px solid rgba(18,48,122,.12); min-width: 150px; }
+.pb-rk { font: inherit; text-align: left; cursor: pointer; padding: 10px 16px; border-radius: 12px; background: #f8fbff; border: 1px solid rgba(18,48,122,.12); min-width: 150px; }
 .pb-rk b { display: block; font-size: 22px; color: #12307a; }
 .pb-rk span { font-size: 12px; color: #5b6b88; }
 .pb-rk.ok b { color: #16a34a; }
+.pb-rk:hover { border-color: #86efac; }
+.pb-rk.on { border-color: #22c55e; background: #dcfce7; box-shadow: 0 0 0 2px rgba(34,197,94,.2); }
+.pb-rfil { font-size: 13px; color: #12307a; margin: -6px 0 10px; }
 .pb-badge.pb-b-ok, .pb-chip.pb-b-ok { background: #ecfdf3; color: #166534; border: 1px solid #bbf7d0; }
 .pb-badge.pb-b-wait { background: #f1f5f9; color: #5b6b88; border: 1px solid #e2e8f0; }
 .pb-badge.pb-b-fail { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
@@ -637,8 +640,9 @@ tr.pb-rok td { background: #f3fdf6; }
     <div class="pb-tab" data-tab="resultados" id="resultados" hidden>
       <section class="pb-panel" id="pb-res">
         <h2>Resultados do retake</h2>
-        <p class="pb-psub">Nota que deixou o aluno no retake e a nota que ele tirou na prova de retake. Quem ainda não fez aparece como aguardando.</p>
+        <p class="pb-psub">Nota que deixou o aluno no retake e a nota que ele tirou na prova de retake. Quem ainda não fez aparece como aguardando. Clique num cartão para filtrar a lista.</p>
         <div class="pb-rkpis" data-draw="resKpis" data-source="retakes retake_resultados"></div>
+        <p class="pb-rfil" id="pb-rfil-info" hidden></p>
         <div class="pb-tablewrap">
           <table class="pb-table">
             <thead><tr>
@@ -1284,13 +1288,26 @@ tr.pb-rok td { background: #f3fdf6; }
   dash.draw('resKpis', (el) => {
     const R = dash.data('retakes'); if (R.status !== 'ok') return;
     const fez = R.data.filter((r) => PB.resOf(r)), ok = fez.filter((r) => PB.resOk(PB.resOf(r)));
-    const k = (v, l, c) => { const d = mkEl('div', null, 'pb-rk' + (c ? ' ' + c : '')); d.append(mkEl('b', String(v)), mkEl('span', l)); return d; };
-    el.replaceChildren(k(R.data.length, 'alunos em retake'), k(fez.length, 'já fizeram o retake'), k(ok.length, 'aprovados no retake', 'ok'), k(R.data.length - fez.length, 'aguardando o retake'));
+    PB.rfil = PB.rfil || '';
+    const k = (key, v, l, c) => {
+      const d = mkEl('button', null, 'pb-rk' + (c ? ' ' + c : '') + (PB.rfil === key ? ' on' : '')); d.type = 'button';
+      d.setAttribute('aria-pressed', PB.rfil === key ? 'true' : 'false');
+      d.append(mkEl('b', String(v)), mkEl('span', l));
+      d.onclick = () => { PB.rfil = (PB.rfil === key || key === 'todos') ? '' : key; dash.draw('resKpis'); dash.draw('resTabela'); };
+      return d;
+    };
+    el.replaceChildren(k('todos', R.data.length, 'alunos em retake'), k('fez', fez.length, 'já fizeram o retake'), k('ok', ok.length, 'aprovados no retake', 'ok'), k('aguarda', R.data.length - fez.length, 'aguardando o retake'));
   });
   dash.draw('resTabela', (tb) => {
     const R = dash.data('retakes'); if (R.status !== 'ok') return;
     const om = ordemTurma();
-    const rows = R.data.slice().sort((a, b) => (PB.resOf(a) ? 0 : 1) - (PB.resOf(b) ? 0 : 1) || (om[a.turma] || 99) - (om[b.turma] || 99) || a.aluno.localeCompare(b.aluno, 'pt-BR'));
+    const f = PB.rfil || '';
+    const pass = (r) => { const x = PB.resOf(r); return f === 'fez' ? !!x : f === 'ok' ? PB.resOk(x) : f === 'aguarda' ? !x : true; };
+    const rows = R.data.filter(pass).sort((a, b) => (PB.resOf(a) ? 0 : 1) - (PB.resOf(b) ? 0 : 1) || (om[a.turma] || 99) - (om[b.turma] || 99) || a.aluno.localeCompare(b.aluno, 'pt-BR'));
+    const nomes = { fez: 'Mostrando quem já fez o retake', ok: 'Mostrando os aprovados no retake', aguarda: 'Mostrando quem ainda vai fazer o retake' };
+    const info = document.getElementById('pb-rfil-info');
+    if (info) { info.hidden = !f; info.replaceChildren(); if (f) { info.append(`${nomes[f]} (${rows.length}). `); const b = mkEl('button', 'Ver todos', 'pb-slink'); b.type = 'button'; b.onclick = () => { PB.rfil = ''; dash.draw('resKpis'); dash.draw('resTabela'); }; info.append(b); } }
+    if (!rows.length) { const tr = mkEl('tr'); const td = mkEl('td', 'Nenhum aluno neste grupo ainda.', 'pb-empty'); td.colSpan = 6; tr.append(td); tb.replaceChildren(tr); return; }
     tb.replaceChildren(...rows.map((r) => {
       const x = PB.resOf(r); const tr = mkEl('tr', null, PB.resOk(x) ? 'pb-rok' : '');
       const sit = mkEl('td');
