@@ -625,9 +625,9 @@ tr.pb-rok td { background: #f3fdf6; }
       <section class="pb-panel" id="pb-comp">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
           <h2>Alunos dentro do compromisso</h2>
-          <span class="pb-count" data-draw="compCount" data-source="aprovados">—</span>
+          <span class="pb-count" data-draw="compCount" data-source="aprovados retakes retake_resultados">—</span>
         </div>
-        <p class="pb-psub">Alunos aprovados com nota 8,5 ou mais no Stage 2. Cada estrela é um aluno. Clique numa turma para ver os alunos.</p>
+        <p class="pb-psub">Alunos aprovados com nota 8,5 ou mais no Stage 2, incluindo quem tirou 8,5 ou mais no retake. Cada estrela é um aluno. Clique numa turma para ver os alunos.</p>
         <div class="pb-ctbar" role="group" aria-label="Organizar lista">
           <button type="button" class="pb-ctbtn pb-cmode on" data-mode="turma">Por turma</button>
           <button type="button" class="pb-ctbtn pb-cmode" data-mode="nota">Por nota</button>
@@ -1170,7 +1170,7 @@ tr.pb-rok td { background: #f3fdf6; }
       if (al.length) {
         td.append(mkEl('div', 'Em retake', 'pb-tdlab'));
         const box = mkEl('div', null, 'pb-evstud');
-        al.forEach((x) => { const rs = PB.resOf(x); box.append(mkEl('span', x.aluno + ' · ' + PB.nota(+x.nota) + (rs ? ' → retake ' + PB.nota(+rs.nota_retake) + (PB.resOk(rs) ? ' ✓' : '') : ''), 'pb-chip ' + (PB.resOk(rs) ? 'pb-b-ok' : 'pb-b-' + PB.faixa(+x.nota)))); });
+        al.forEach((x) => { const rs = PB.resOf(x); box.append(mkEl('span', (PB.resOk(rs) && +rs.nota_retake >= 8.5 ? '★ ' : '') + x.aluno + ' · ' + PB.nota(+x.nota) + (rs ? ' → retake ' + PB.nota(+rs.nota_retake) + (PB.resOk(rs) ? ' ✓' : '') : ''), 'pb-chip ' + (PB.resOk(rs) ? 'pb-b-ok' : 'pb-b-' + PB.faixa(+x.nota)))); });
         td.append(box);
       } else td.append(mkEl('div', 'Nenhum aluno em retake nesta turma. 🎉', 'pb-tdlab'));
       const apr = (dash.data('aprovados').data || []).filter((x) => x.teacher === prof && x.turma === r.turma).sort((a, b) => +b.nota - +a.nota);
@@ -1216,13 +1216,19 @@ tr.pb-rok td { background: #f3fdf6; }
     document.querySelectorAll('.pb-cmode').forEach((x) => x.classList.toggle('on', x === b));
     dash.draw('compLista');
   }));
-  const compRows = () => { const d = dash.data('aprovados'); return d.status === 'ok' ? d.data.filter(PB.comp) : null; };
+  const compRows = () => {
+    const d = dash.data('aprovados'); if (d.status !== 'ok') return null;
+    const R = dash.data('retakes'), X = dash.data('retake_resultados');
+    const m = {}; (X.data || []).forEach((x) => { m[x.aluno + '|' + x.turma] = x; });
+    const viaRetake = (R.data || []).map((r) => { const x = m[r.aluno + '|' + r.turma]; return x && /aprov/i.test(x.situacao || '') && +x.nota_retake >= 8.5 ? { aluno: r.aluno, turma: r.turma, teacher: r.teacher, nota: x.nota_retake, retake: true } : null; }).filter(Boolean);
+    return d.data.filter(PB.comp).concat(viaRetake);
+  };
   const ordemTurma = () => { const t = dash.data('turmas'); const m = {}; (t.data || []).forEach((r) => { m[r.turma] = +r.ordem; }); return m; };
   dash.draw('compCount', (el) => {
     const rows = compRows(); el.classList.remove('dash-skeleton');
     if (!rows) { el.textContent = '—'; return; }
-    const tot = dash.data('aprovados').data.length;
-    el.textContent = `★ ${rows.length} alunos de ${tot} aprovados`;
+    const rt = rows.filter((r) => r.retake).length;
+    el.textContent = `★ ${rows.length} alunos` + (rt ? ` (${rt} pelo retake)` : '');
   });
   dash.draw('compResumo', (el) => {
     const rows = compRows(); if (!rows) return;
@@ -1246,7 +1252,7 @@ tr.pb-rok td { background: #f3fdf6; }
     const card = (r, showTurma) => {
       const c = mkEl('div', null, 'pb-ccard');
       const info = mkEl('div', null, 'pb-cinfo');
-      info.append(mkEl('div', r.aluno, 'pb-cname'), mkEl('div', (showTurma ? r.turma + ' · ' : '') + 'Teacher ' + r.teacher, 'pb-cmeta'));
+      info.append(mkEl('div', r.aluno, 'pb-cname'), mkEl('div', (showTurma ? r.turma + ' · ' : '') + 'Teacher ' + r.teacher + (r.retake ? ' · nota do retake' : ''), 'pb-cmeta'));
       c.append(mkEl('span', '★', 'pb-star'), info, mkEl('span', PB.nota(+r.nota), 'pb-cnota'));
       return c;
     };
