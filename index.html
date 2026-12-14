@@ -393,6 +393,8 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
 .pb-qn { font-size: 11px; font-weight: 700; text-align: center; padding: 5px 0; border-radius: 6px; background: #ecfdf3; color: #166534; border: 1px solid #bbf7d0; }
 .pb-qn.err { background: #ff4d6d; color: #fff; border-color: #ff4d6d; }
 .pb-evstud .pb-chip, .pb-evtag { white-space: normal; overflow-wrap: anywhere; }
+.pb-dline { font-size: 12.5px; margin-top: 8px; line-height: 1.6; }
+.pb-dline.past { opacity: .55; }
 </style>
 
 <div class="pb" id="topo">
@@ -1261,6 +1263,26 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     if (ap && PB.comp(ap)) tags.append(mkEl('span', '★ Dentro do compromisso', 'pb-badge pb-b-star'));
     if (rs) tags.append(PB.resBadge(rt));
     box.append(tags);
+    {
+      const cron = dash.data('cronograma').data || [];
+      const DD = { Segunda: 'Seg', 'Terça': 'Ter', Quarta: 'Qua', Quinta: 'Qui', Sexta: 'Sex' };
+      const aulas = cron.filter((c) => { const so = c.alunos ? c.alunos.split(';').map((s) => s.trim()) : null; return so ? so.includes(aluno) : (rt && c.turma === turma); })
+        .sort((x, y) => x.data.localeCompare(y.data) || x.hora.localeCompare(y.hora));
+      const ad = rt ? PB.adiadoOf(rt) : null;
+      if (aulas.length || ad) {
+        const s = mkEl('div', null, 'pb-dsec'); s.append(mkEl('b', '📅 Recuperação: aulas e provas'));
+        const hoje = new Date().toISOString().slice(0, 10);
+        aulas.forEach((c) => {
+          const line = mkEl('div', null, 'pb-dline' + (c.data < hoje ? ' past' : ''));
+          const cor = PB.act[c.atividade] || PB.c.blue;
+          const pill = mkEl('span', c.atividade, 'pb-evpill'); pill.style.color = cor; pill.style.background = cor + '22'; pill.style.boxShadow = 'inset 0 0 0 1px ' + cor + '66';
+          line.append(mkEl('b', `${DD[c.dia] || c.dia} ${c.data.slice(8, 10)}/${c.data.slice(5, 7)} · ${PB.hr(c.hora)}–${PB.hr(PB.plus1(c.hora))}`), ' ', pill, ` Teacher ${c.teacher}` + (c.obs ? ` · ${c.obs}` : '') + (c.data < hoje ? ' · já passou' : ''));
+          s.append(line);
+        });
+        if (ad) s.append(mkEl('div', 'Adiado: ' + (ad.obs || 'data a definir'), 'pb-dline'));
+        box.append(s);
+      }
+    }
     if (!ex || !String(ex.erros || '').trim()) {
       box.append(mkEl('p', 'As questões que este aluno errou ainda não foram cadastradas.', 'pb-empty'));
     } else if (String(ex.erros).includes(':')) {
