@@ -395,6 +395,44 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
 .pb-evstud .pb-chip, .pb-evtag { white-space: normal; overflow-wrap: anywhere; }
 .pb-dline { font-size: 12.5px; margin-top: 8px; line-height: 1.6; }
 .pb-dline.past { opacity: .55; }
+.pb-gtitle { font-size: 30px !important; font-style: italic; font-weight: 800; letter-spacing: -.5px; color: #12307a; margin: 0; }
+.pb-gtotal { margin: 4px 0 14px; color: #5b6b88; font-size: 13px; }
+.pb-gtotal b { color: #12307a; }
+.pb-gpills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pb-gpill { font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 7px 14px; border-radius: 999px; background: #fff; color: #12307a; border: 1px solid rgba(18,48,122,.16); display: inline-flex; align-items: center; gap: 7px; }
+.pb-gpill i { font-style: normal; font-size: 11px; background: rgba(18,48,122,.08); border-radius: 999px; padding: 1px 8px; }
+.pb-gpill:hover { border-color: #86efac; }
+.pb-gpill.on { background: #12307a; color: #fff; border-color: #12307a; }
+.pb-gpill.on i { background: #86efac; color: #12307a; }
+.pb-gbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.pb-gsearch { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid rgba(18,48,122,.16); border-radius: 12px; padding: 8px 12px; }
+.pb-gsearch input { border: 0; outline: 0; font: inherit; font-size: 13.5px; flex: 1; background: transparent; color: #12307a; }
+.pb-gsearch:focus-within { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.15); }
+.pb-ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.pb-gcard { font: inherit; text-align: left; cursor: pointer; background: #fff; border: 1px solid rgba(18,48,122,.12); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(18,48,122,.06); display: flex; flex-direction: column; gap: 10px; transition: box-shadow .15s, transform .15s, border-color .15s; }
+.pb-gcard:hover { border-color: #86efac; box-shadow: 0 6px 18px rgba(18,48,122,.12); transform: translateY(-1px); }
+.pb-gcard.pb-aname { text-decoration: none; }
+.pb-ghead { display: flex; gap: 12px; align-items: center; }
+.pb-gav { width: 46px; height: 46px; flex: none; border-radius: 12px; background: #12307a; color: #86efac; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+.pb-gname { font-weight: 800; color: #12307a; font-size: 14.5px; line-height: 1.25; }
+.pb-gst { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+.pb-gst.ok { background: #dcfce7; color: #15803d; }
+.pb-gst.star { background: #12307a; color: #86efac; }
+.pb-gst.wait { background: #fff1de; color: #c2410c; }
+.pb-gst.fail { background: #ffe4ea; color: #d6335a; }
+.pb-gst.grey { background: #eef1f6; color: #5b6b88; }
+.pb-glines { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: #34456a; }
+.pb-glines div { display: flex; gap: 7px; align-items: baseline; }
+.pb-glines span:first-child { width: 18px; flex: none; text-align: center; }
+.pb-glines b { color: #12307a; }
+.pb-gfoot { margin-top: auto; border-top: 1px solid rgba(18,48,122,.1); padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #12307a; }
+.pb-gfoot em { font-style: normal; color: #5b6b88; font-weight: 600; font-size: 11.5px; }
+.pb-gpager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; font-size: 12.5px; color: #5b6b88; }
+.pb-gpager label { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+.pb-gpager .pb-gnav { display: flex; align-items: center; gap: 8px; }
+.pb-gpager button { font: inherit; cursor: pointer; border: 1px solid rgba(18,48,122,.16); background: #fff; color: #12307a; border-radius: 10px; padding: 6px 12px; }
+.pb-gpager button:disabled { opacity: .4; cursor: default; }
+.pb-gempty { grid-column: 1 / -1; padding: 30px; text-align: center; color: #5b6b88; }
 </style>
 
 <div class="pb" id="topo">
@@ -407,6 +445,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     <p class="pb-sec">Alunos</p>
     <button type="button" class="pb-nav" data-tabgo="compromisso" data-go="topo" aria-label="Alunos dentro do compromisso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span>Dentro do compromisso</span></button>
     <button type="button" class="pb-nav" data-tabgo="resultados" data-go="topo" aria-label="Resultados do retake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg><span>Resultados do retake</span></button>
+    <button type="button" class="pb-nav" data-tabgo="gestao" data-go="topo" aria-label="Gestão de alunos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="7" rx="1.6"/><rect x="13.5" y="4" width="7" height="7" rx="1.6"/><rect x="3.5" y="14" width="7" height="7" rx="1.6"/><rect x="13.5" y="14" width="7" height="7" rx="1.6"/></svg><span>Gestão de alunos</span></button>
     <p class="pb-sec">Atalhos</p>
     <button type="button" class="pb-nav" data-tabgo="geral" data-go="pb-donuts" aria-label="Distribuição"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v5"/><path d="M15.5 12h5"/></svg><span>Distribuição</span></button>
     <button type="button" class="pb-nav" data-tabgo="geral" data-go="pb-alunos" aria-label="Alunos em retake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg><span>Alunos em retake</span></button>
@@ -432,6 +471,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
           <button type="button" class="pb-tabbtn" data-tabgo="cronogramas" role="tab">Cronogramas</button>
           <button type="button" class="pb-tabbtn" data-tabgo="compromisso" role="tab">★ Compromisso</button>
           <button type="button" class="pb-tabbtn" data-tabgo="resultados" role="tab">✓ Resultados do retake</button>
+          <button type="button" class="pb-tabbtn" data-tabgo="gestao" role="tab">▦ Gestão de alunos</button>
         </div>
       </div>
       <div class="pb-filters">
@@ -661,6 +701,22 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       </section>
     </div>
 
+    <div class="pb-tab" data-tab="gestao" id="gestao" hidden>
+      <section class="pb-panel" id="pb-gest">
+        <h2 class="pb-gtitle">Gestão de Alunos</h2>
+        <p class="pb-gtotal" data-draw="gestTotal" data-source="aprovados retakes retake_resultados">—</p>
+        <div class="pb-gpills" data-draw="gestPills" data-source="aprovados retakes retake_resultados"></div>
+        <div class="pb-gbar">
+          <label class="pb-gsearch"><span aria-hidden="true">🔍</span><input type="search" id="pb-gq" placeholder="Buscar por nome, turma ou teacher…" aria-label="Buscar aluno" autocomplete="off"></label>
+          <select class="pb-sel" id="pb-gturma" aria-label="Filtrar por turma"><option value="">Todas as turmas</option></select>
+          <select class="pb-sel" id="pb-gteacher" aria-label="Filtrar por teacher"><option value="">Todos os teachers</option></select>
+          <select class="pb-sel" id="pb-gord" aria-label="Ordenar"><option value="nome">Ordenar: nome (A–Z)</option><option value="turma">Ordenar: turma</option><option value="nota">Ordenar: maior nota</option><option value="notaasc">Ordenar: menor nota</option></select>
+        </div>
+        <div class="pb-ggrid" data-draw="gestCards" data-source="aprovados retakes retake_resultados cronograma contatos erros turmas"></div>
+        <div class="pb-gpager" id="pb-gpager"></div>
+      </section>
+    </div>
+
     <div class="pb-tab" data-tab="resultados" id="resultados" hidden>
       <section class="pb-panel" id="pb-res">
         <h2>Resultados do retake</h2>
@@ -881,7 +937,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     const t = document.getElementById(b.dataset.go);
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
-  if (['#teachers', '#cronogramas', '#compromisso', '#resultados'].includes(location.hash)) { PB.tab(location.hash.slice(1)); document.querySelectorAll('.pb-nav').forEach((x) => x.classList.toggle('on', x.dataset.tabgo === location.hash.slice(1) && x.dataset.go === 'topo')); }
+  if (['#teachers', '#cronogramas', '#compromisso', '#resultados', '#gestao'].includes(location.hash)) { PB.tab(location.hash.slice(1)); document.querySelectorAll('.pb-nav').forEach((x) => x.classList.toggle('on', x.dataset.tabgo === location.hash.slice(1) && x.dataset.go === 'topo')); }
   dash.onData(() => PB.sync());
 
   // ---- Helpers ----
@@ -1462,6 +1518,115 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       tr.append(PB.nm(mkEl('td', a.aluno), a), mkEl('td', a.turma), mkEl('td', a.teacher), mkEl('td', PB.nota(+a.nota), 'pb-num'), mkEl('td', PB.nota(+x.nota_retake), 'pb-num pb-rnota'), mkEl('td', x.data ? x.data.split('-').reverse().join('/') : '—'), sit);
       return tr;
     }));
+  });
+
+
+  // ---- Gestão de alunos (cards) ----
+  PB.g = PB.g || { f: '', q: '', turma: '', teacher: '', ord: 'nome', per: 25, page: 0 };
+  PB.gRows = () => {
+    const A = dash.data('aprovados'), R = dash.data('retakes');
+    if (A.status !== 'ok' || R.status !== 'ok') return null;
+    const out = [];
+    A.data.forEach((r) => {
+      const m = PB.melhoria(r);
+      out.push({ ...r, tipo: 'ap', comp: PB.comp(r), st: PB.comp(r) ? 'comp' : 'ap', mel: m });
+    });
+    R.data.forEach((r) => {
+      const x = PB.resOf(r), sa = PB.saiuOf(r), ad = PB.adiadoOf(r);
+      const st = sa ? 'saiu' : ad ? 'adiado' : x ? (PB.resOk(x) ? 'rok' : PB.res2(x) ? 'ch2' : 'rfail') : 'aguarda';
+      out.push({ ...r, tipo: 'rt', x, sa, ad, st, comp: !!(x && PB.resOk(x) && +x.nota_retake >= 8.5) });
+    });
+    return out;
+  };
+  PB.gPass = { '': () => true, ap: (r) => r.tipo === 'ap', comp: (r) => r.comp, rt: (r) => r.tipo === 'rt', rok: (r) => r.st === 'rok', aguarda: (r) => r.st === 'aguarda', ch2: (r) => r.st === 'ch2' || r.st === 'rfail', nao: (r) => r.st === 'saiu' || r.st === 'adiado' };
+  PB.gStatus = (r) => ({
+    comp: ['★ Compromisso', 'star'], ap: ['Aprovado', 'ok'], rok: [r.comp ? '★ Aprovado no retake' : 'Aprovado no retake', r.comp ? 'star' : 'ok'],
+    ch2: ['2ª chamada do retake', 'fail'], rfail: ['Não atingiu no retake', 'fail'], aguarda: ['Aguardando retake', 'wait'],
+    adiado: ['Retake adiado', 'grey'], saiu: ['Não fará o retake', 'grey'],
+  })[r.st];
+  const gRedraw = () => { dash.draw('gestPills'); dash.draw('gestCards'); };
+  dash.draw('gestTotal', (el) => {
+    const rows = PB.gRows(); el.classList.remove('dash-skeleton'); if (!rows) return;
+    const ap = rows.filter((r) => r.tipo === 'ap').length, rt = rows.length - ap;
+    el.replaceChildren('Total: ', mkEl('b', `${rows.length} alunos`), ` no Stage 2 · ${ap} aprovados na prova · ${rt} em retake · clique num card para abrir o perfil completo`);
+  });
+  dash.draw('gestPills', (el) => {
+    const rows = PB.gRows(); if (!rows) return;
+    const defs = [['', 'Todos'], ['ap', 'Aprovados'], ['comp', '★ Compromisso'], ['rt', 'Em retake'], ['rok', 'Aprovados no retake'], ['aguarda', 'Aguardando retake'], ['ch2', '2ª chamada'], ['nao', 'Não farão / adiados']];
+    el.replaceChildren(...defs.map(([k, l]) => {
+      const b = mkEl('button', l, 'pb-gpill' + (PB.g.f === k ? ' on' : '')); b.type = 'button';
+      b.setAttribute('aria-pressed', PB.g.f === k ? 'true' : 'false');
+      b.append(mkEl('i', String(rows.filter(PB.gPass[k]).length)));
+      b.onclick = () => { PB.g.f = k; PB.g.page = 0; gRedraw(); };
+      return b;
+    }));
+  });
+  {
+    const q = document.getElementById('pb-gq');
+    if (q) q.addEventListener('input', () => { PB.g.q = q.value; PB.g.page = 0; dash.draw('gestCards'); });
+    [['pb-gturma', 'turma'], ['pb-gteacher', 'teacher'], ['pb-gord', 'ord']].forEach(([id, k]) => {
+      const s = document.getElementById(id); if (s) s.addEventListener('change', () => { PB.g[k] = s.value; PB.g.page = 0; dash.draw('gestCards'); });
+    });
+  }
+  dash.draw('gestCards', (el) => {
+    const rows = PB.gRows(); if (!rows) return;
+    const om = ordemTurma();
+    const fill = (id, vals) => { const s = document.getElementById(id); if (!s || s.options.length > 1) return; vals.forEach((v) => s.append(new Option(v, v))); };
+    fill('pb-gturma', [...new Set(rows.map((r) => r.turma))].sort((a, b) => (om[a] || 99) - (om[b] || 99)));
+    fill('pb-gteacher', [...new Set(rows.map((r) => r.teacher).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')));
+    const g = PB.g, q = PB.norm(g.q);
+    const notaOf = (r) => r.x && +r.x.nota_retake > +r.nota ? +r.x.nota_retake : r.mel && +r.mel.nota_retake > +r.nota ? +r.mel.nota_retake : +r.nota;
+    const nomeSort = (a, b) => a.aluno.localeCompare(b.aluno, 'pt-BR');
+    const sorters = { nome: nomeSort, turma: (a, b) => (om[a.turma] || 99) - (om[b.turma] || 99) || nomeSort(a, b), nota: (a, b) => (notaOf(b) || 0) - (notaOf(a) || 0) || nomeSort(a, b), notaasc: (a, b) => (notaOf(a) || 99) - (notaOf(b) || 99) || nomeSort(a, b) };
+    const list = rows.filter(PB.gPass[g.f] || PB.gPass[''])
+      .filter((r) => !g.turma || r.turma === g.turma).filter((r) => !g.teacher || r.teacher === g.teacher)
+      .filter((r) => !q || [r.aluno, r.turma, r.teacher].some((v) => PB.norm(v).includes(q)))
+      .sort(sorters[g.ord] || nomeSort);
+    const pages = Math.max(1, Math.ceil(list.length / g.per)); if (g.page >= pages) g.page = pages - 1;
+    const slice = list.slice(g.page * g.per, (g.page + 1) * g.per);
+    const cron = dash.data('cronograma').data || [], cont = dash.data('contatos').data || [], errs = dash.data('erros').data || [];
+    const hoje = new Date().toISOString().slice(0, 10);
+    const DD = { Segunda: 'seg', 'Terça': 'ter', Quarta: 'qua', Quinta: 'qui', Sexta: 'sex' };
+    const fd = (s) => s ? s.split('-').reverse().slice(0, 2).join('/') : '';
+    const card = (r) => {
+      const c = mkEl('button', null, 'pb-gcard'); c.type = 'button'; PB.nm(c, r);
+      const [stl, stc] = PB.gStatus(r);
+      const head = mkEl('div', null, 'pb-ghead'); const hi = mkEl('div');
+      hi.append(mkEl('div', r.aluno, 'pb-gname'), mkEl('span', stl, 'pb-gst ' + stc));
+      head.append(mkEl('div', (r.aluno.trim()[0] || '?').toUpperCase(), 'pb-gav'), hi);
+      const L = mkEl('div', null, 'pb-glines');
+      const line = (ic, ...parts) => { const d = mkEl('div'); d.append(mkEl('span', ic), mkEl('span')); d.lastChild.append(...parts); L.append(d); };
+      line('🏫', mkEl('b', r.turma), r.teacher ? ' · Teacher ' + r.teacher : '');
+      line('📝', 'Nota do Stage 2: ', mkEl('b', r.nota === '' || isNaN(+r.nota) ? 'a confirmar' : PB.nota(+r.nota)));
+      if (r.tipo === 'rt') {
+        if (r.x) line('🔁', 'Retake: ', mkEl('b', PB.nota(+r.x.nota_retake)), r.x.data ? ' em ' + fd(r.x.data) : '');
+        else if (r.sa) line('🚫', r.sa.obs || 'Não fará o retake');
+        else if (r.ad) line('⏸️', 'Adiado' + (r.ad.obs ? ': ' + r.ad.obs : ''));
+        else line('⏳', 'Retake ainda não feito');
+      }
+      if (r.mel) line('🔁', 'Refez para melhorar: ', mkEl('b', PB.nota(+r.mel.nota_retake)), r.mel.data ? ' em ' + fd(r.mel.data) : '');
+      const aulas = cron.filter((c2) => { const so = c2.alunos ? c2.alunos.split(';').map((s) => s.trim()) : null; return so ? so.includes(r.aluno) : (r.tipo === 'rt' && c2.turma === r.turma); })
+        .filter((c2) => c2.data >= hoje && r.st !== 'saiu').sort((x, y) => x.data.localeCompare(y.data) || x.hora.localeCompare(y.hora));
+      if (aulas.length) { const n = aulas[0]; line('📅', 'Próxima: ', mkEl('b', `${n.atividade}`), ` · ${DD[n.dia] || n.dia} ${fd(n.data)} ${PB.hr(n.hora)}` + (n.teacher ? ' · ' + n.teacher : '')); }
+      const ct = cont.filter((x) => x.aluno === r.aluno && x.turma === r.turma);
+      if (ct.length) line('📞', `${ct.length} ${ct.length === 1 ? 'contato' : 'contatos'} com a família (último ${fd(ct.map((x) => x.data).sort().pop())})`);
+      const ex = errs.find((x) => x.aluno === r.aluno && x.turma === r.turma);
+      if (ex) line('❌', ex.total_questoes ? `${PB.parseErros(ex.erros).length} questões erradas de ${ex.total_questoes}` : 'Erros da prova cadastrados');
+      const foot = mkEl('div', null, 'pb-gfoot'); foot.append(mkEl('span', '🎓 Perfil do Aluno'), mkEl('em', 'Ver detalhes →'));
+      c.append(head, L, foot); return c;
+    };
+    if (!slice.length) el.replaceChildren(mkEl('div', 'Nenhum aluno encontrado com esses filtros.', 'pb-gempty'));
+    else el.replaceChildren(...slice.map(card));
+    const pg = document.getElementById('pb-gpager');
+    if (pg) {
+      const lab = mkEl('label', 'Cards por página'); const s = mkEl('select', null, 'pb-sel'); [25, 50, 100, 200].forEach((n) => s.append(new Option(String(n), String(n), n === g.per, n === g.per)));
+      s.onchange = () => { g.per = +s.value; g.page = 0; dash.draw('gestCards'); }; lab.append(s);
+      const nav = mkEl('div', null, 'pb-gnav');
+      const prev = mkEl('button', '‹ Anterior'); prev.type = 'button'; prev.disabled = g.page === 0; prev.onclick = () => { g.page--; dash.draw('gestCards'); document.getElementById('pb-gest').scrollIntoView({ block: 'start' }); };
+      const next = mkEl('button', 'Próxima ›'); next.type = 'button'; next.disabled = g.page >= pages - 1; next.onclick = () => { g.page++; dash.draw('gestCards'); document.getElementById('pb-gest').scrollIntoView({ block: 'start' }); };
+      nav.append(prev, mkEl('span', list.length ? `${g.page * g.per + 1}–${g.page * g.per + slice.length} de ${list.length}` : '0 de 0'), next);
+      pg.replaceChildren(lab, nav);
+    }
   });
 
   // ---- Search ----
