@@ -433,6 +433,18 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
 .pb-gpager button { font: inherit; cursor: pointer; border: 1px solid rgba(18,48,122,.16); background: #fff; color: #12307a; border-radius: 10px; padding: 6px 12px; }
 .pb-gpager button:disabled { opacity: .4; cursor: default; }
 .pb-gempty { grid-column: 1 / -1; padding: 30px; text-align: center; color: #5b6b88; }
+.pb-ggrid.pb-gsmall { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.pb-gcard.sm { padding: 10px 12px; gap: 6px; border-radius: 12px; }
+.pb-gcard.sm .pb-gav { width: 34px; height: 34px; font-size: 15px; border-radius: 9px; }
+.pb-gcard.sm .pb-gname { font-size: 13px; }
+.pb-gcard.sm .pb-gst { font-size: 9.5px; margin-top: 3px; padding: 2px 7px; }
+.pb-gcard.sm .pb-glines { font-size: 11.5px; gap: 3px; }
+.pb-gnota { margin-left: auto; font-weight: 800; font-size: 18px; color: #12307a; align-self: flex-start; }
+.pb-gcard.sm .pb-gnota { font-size: 15px; }
+.pb-gnota.ok { color: #16a34a; } .pb-gnota.critica { color: #d6335a; } .pb-gnota.atencao { color: #d97706; }
+.pb-tdet .pb-ggrid { margin: 6px 0 12px; }
+.pb-ggrid.pb-evcards { grid-template-columns: 1fr; min-width: 0; }
+.pb-ev2 > div { min-width: 0; }
 </style>
 
 <div class="pb" id="topo">
@@ -565,19 +577,8 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
         <h2>Alunos em retake</h2>
         <span class="pb-count" data-draw="contagem">—</span>
       </div>
-      <p class="pb-psub">Da menor para a maior nota. Notas abaixo de 5,0 ficam em vermelho.</p>
-      <div class="pb-tablewrap">
-        <table class="pb-table" data-source="retakes" data-row-key="aluno">
-          <thead><tr>
-            <th data-field="aluno">Aluno</th>
-            <th data-field="turma">Turma</th>
-            <th data-field="teacher">Teacher</th>
-            <th data-field="nota" class="pb-num">Nota</th>
-            <th>Situação</th>
-          </tr></thead>
-          <tbody data-draw="tabela"></tbody>
-        </table>
-      </div>
+      <p class="pb-psub">Da menor para a maior nota. Clique num card para abrir o perfil do aluno.</p>
+      <div class="pb-ggrid" data-draw="tabela" data-source="aprovados retakes retake_resultados cronograma contatos erros turmas"></div>
     </section>
 
     <section class="pb-panel" id="pb-cronograma">
@@ -671,17 +672,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       <section class="pb-panel" id="pb-prof-alunos">
         <h2>Alunos em retake deste teacher</h2>
         <p class="pb-psub">Da menor para a maior nota.</p>
-        <div class="pb-tablewrap">
-          <table class="pb-table" data-source="retakes" data-row-key="aluno">
-            <thead><tr>
-              <th data-field="aluno">Aluno</th>
-              <th data-field="turma">Turma</th>
-              <th data-field="nota" class="pb-num">Nota</th>
-              <th>Situação</th>
-            </tr></thead>
-            <tbody data-draw="profTabela"></tbody>
-          </table>
-        </div>
+        <div class="pb-ggrid" data-draw="profTabela" data-source="aprovados retakes retake_resultados cronograma contatos erros turmas"></div>
       </section>
     </div>
 
@@ -723,24 +714,11 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
         <p class="pb-psub">Nota que deixou o aluno no retake e a nota que ele tirou na prova de retake. Quem ainda não fez aparece como aguardando. Clique num cartão para filtrar a lista.</p>
         <div class="pb-rkpis" data-draw="resKpis" data-source="retakes retake_resultados"></div>
         <p class="pb-rfil" id="pb-rfil-info" hidden></p>
-        <div class="pb-tablewrap">
-          <table class="pb-table">
-            <thead><tr>
-              <th>Aluno</th><th>Turma</th><th>Teacher</th>
-              <th class="pb-num">Nota antes</th><th class="pb-num">Nota do retake</th><th>Data do retake</th><th>Situação</th>
-            </tr></thead>
-            <tbody data-draw="resTabela" data-source="retakes retake_resultados"></tbody>
-          </table>
-        </div>
+        <div class="pb-ggrid" data-draw="resTabela" data-source="aprovados retakes retake_resultados cronograma contatos erros turmas"></div>
         <div id="pb-res-melhoria">
           <h3 class="pb-dh3" style="margin-top:18px">Já aprovados que fizeram a prova de retake para melhorar a nota</h3>
           <p class="pb-psub">Não contam como retake. Se tirarem 8,5 ou mais, entram no Compromisso.</p>
-          <div class="pb-tablewrap">
-            <table class="pb-table">
-              <thead><tr><th>Aluno</th><th>Turma</th><th>Teacher</th><th class="pb-num">Nota da prova</th><th class="pb-num">Nota do retake</th><th>Data do retake</th><th>Situação</th></tr></thead>
-              <tbody data-draw="resMelhoria" data-source="aprovados retake_resultados"></tbody>
-            </table>
-          </div>
+          <div class="pb-ggrid" data-draw="resMelhoria" data-source="aprovados retakes retake_resultados cronograma contatos erros turmas"></div>
         </div>
       </section>
     </div>
@@ -789,14 +767,25 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
   PB.p = () => { const p = dash.params() || {}; return { grupo: p.grupo || '', turma: p.turma || '', teacher: p.teacher || '' }; };
   PB.inTurma = (turma, p) => (!p.turma || turma === p.turma) && (!p.grupo || (p.grupo === 'Books' ? turma.startsWith('Book') : turma.startsWith('Junior')));
 
+  // linhas por turma respeitando Segmento, Turma e Teacher
+  PB.turmaRows = (turmas, apT, rets) => {
+    const p = dash.params() || {};
+    const okT = (turma) => (!p.turma || turma === p.turma) && (!p.grupo || (p.grupo === 'Books' ? turma.startsWith('Book') : turma.startsWith('Junior')));
+    return turmas.filter((t) => okT(t.turma)).map((t) => {
+      if (!p.teacher) return { turma: t.turma, ordem: +t.ordem, alunos: +t.alunos, aprovados: +t.aprovados, retakes: +t.retakes };
+      const ap = d3.sum((apT || []).filter((r) => r.turma === t.turma && r.teacher === p.teacher), (r) => +r.aprovados);
+      const rt = (rets || []).filter((r) => r.turma === t.turma && r.teacher === p.teacher).length;
+      return { turma: t.turma, ordem: +t.ordem, alunos: ap + rt, aprovados: ap, retakes: rt };
+    }).filter((t) => t.alunos > 0);
+  };
+
   // ---- Calculations (follow the Segmento and Turma filters) ----
   dash.calc('totais', {
-    inputs: ['turmas'],
+    inputs: ['turmas', 'aprovados_teacher', 'retakes'],
     title: 'Totais do filtro atual',
     description: 'Soma de alunos, aprovados e retakes das turmas no segmento e turma escolhidos, com as porcentagens.',
-    fn: (turmas) => {
-      const p = dash.params() || {};
-      const sel = turmas.filter((t) => (!p.turma || t.turma === p.turma) && (!p.grupo || (p.grupo === 'Books' ? t.turma.startsWith('Book') : t.turma.startsWith('Junior'))));
+    fn: (turmas, apT, rets) => {
+      const sel = PB.turmaRows(turmas, apT, rets);
       const alunos = d3.sum(sel, (t) => +t.alunos), aprovados = d3.sum(sel, (t) => +t.aprovados), retakes = d3.sum(sel, (t) => +t.retakes);
       return [{
         alunos, aprovados, retakes,
@@ -809,13 +798,12 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
   });
 
   dash.calc('por_turma', {
-    inputs: ['turmas'],
+    inputs: ['turmas', 'aprovados_teacher', 'retakes'],
     title: 'Retake por turma',
     description: 'Porcentagem de alunos em retake em cada turma do filtro atual, da maior para a menor.',
-    fn: (turmas) => {
-      const p = dash.params() || {};
-      return turmas.filter((t) => (!p.turma || t.turma === p.turma) && (!p.grupo || (p.grupo === 'Books' ? t.turma.startsWith('Book') : t.turma.startsWith('Junior'))))
-        .map((t) => ({ turma: t.turma, ordem: +t.ordem, alunos: +t.alunos, aprovados: +t.aprovados, retakes: +t.retakes, pct_retake: Math.round((+t.retakes / +t.alunos) * 1000) / 10 }))
+    fn: (turmas, apT, rets) => {
+      return PB.turmaRows(turmas, apT, rets)
+        .map((t) => ({ ...t, pct_retake: Math.round((t.retakes / t.alunos) * 1000) / 10 }))
         .sort((a, b) => b.pct_retake - a.pct_retake || b.alunos - a.alunos);
     },
   });
@@ -831,7 +819,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       const get = (t) => { if (!m.has(t)) m.set(t, { teacher: t, aprovados: 0, retakes: 0 }); return m.get(t); };
       aprovadosPorTeacher.filter((r) => ok(r.turma)).forEach((r) => { get(r.teacher).aprovados += +r.aprovados; });
       retakes.filter((r) => ok(r.turma)).forEach((r) => { get(r.teacher).retakes += 1; });
-      return [...m.values()].sort((a, b) => (b.aprovados + b.retakes) - (a.aprovados + a.retakes));
+      return [...m.values()].filter((r) => !p.teacher || r.teacher === p.teacher).sort((a, b) => (b.aprovados + b.retakes) - (a.aprovados + a.retakes));
     },
   });
 
@@ -841,7 +829,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     description: 'Quantos alunos em retake do filtro atual estão abaixo de 5,0, entre 5,0 e 5,99, e com 6,0 ou mais.',
     fn: (retakes) => {
       const p = dash.params() || {};
-      const sel = retakes.filter((r) => (!p.turma || r.turma === p.turma) && (!p.grupo || (p.grupo === 'Books' ? r.turma.startsWith('Book') : r.turma.startsWith('Junior'))));
+      const sel = retakes.filter((r) => (!p.turma || r.turma === p.turma) && (!p.grupo || (p.grupo === 'Books' ? r.turma.startsWith('Book') : r.turma.startsWith('Junior'))) && (!p.teacher || r.teacher === p.teacher));
       return [
         { faixa: 'critica', nome: 'Abaixo de 5,0', alunos: sel.filter((r) => +r.nota < 5).length },
         { faixa: 'atencao', nome: 'Entre 5,0 e 5,99', alunos: sel.filter((r) => +r.nota >= 5 && +r.nota < 6).length },
@@ -1154,25 +1142,13 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
   });
 
   // ---- Student table ----
-  dash.draw('tabela', (tb) => {
+  dash.draw('tabela', (el) => {
     const d = dash.data('retakes');
     if (d.status === 'loading') return;
-    const mk = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-    const one = (msg) => { const tr = mk('tr'); const td = mk('td', msg, 'pb-empty'); td.colSpan = 5; tr.append(td); tb.replaceChildren(tr); };
-    if (d.status !== 'ok') return one(d.status === 'error' ? 'Não foi possível carregar a lista de alunos.' : '—');
+    if (d.status !== 'ok') return el.replaceChildren(PB.emptyCard('Não foi possível carregar a lista de alunos.'));
     const rows = PB.filtered();
-    if (!rows.length) return one('Nenhum aluno em retake com esses filtros. 🎉');
-    tb.replaceChildren(...rows.map((r) => {
-      const n = +r.nota, f = PB.faixa(n);
-      const tr = mk('tr', null, f === 'critica' ? 'pb-crit' : '');
-      tr.dataset.key = encodeURIComponent(r.aluno);
-      const meter = mk('span', null, 'pb-meter'); const bar = mk('i');
-      bar.style.width = Math.max(4, n * 10) + '%'; bar.style.background = PB.faixaCor[f]; meter.append(bar);
-      const tdF = mk('td'); tdF.append(mk('span', PB.faixaNome[f], 'pb-badge pb-b-' + f), meter);
-      const rb = PB.resBadge && PB.resBadge(r); if (rb) tdF.replaceChildren(rb);
-      tr.append(PB.nm(mk('td', r.aluno), r), mk('td', r.turma), mk('td', r.teacher), mk('td', PB.nota(n), 'pb-num'), tdF);
-      return tr;
-    }));
+    if (!rows.length) return el.replaceChildren(PB.emptyCard('Nenhum aluno em retake com esses filtros. 🎉'));
+    el.replaceChildren(...rows.map((r) => PB.card(r, { nota: 'stage' })));
   });
   dash.draw('contagem', (el) => {
     const rows = PB.filtered();
@@ -1262,16 +1238,12 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       const al = rets.filter((x) => x.teacher === prof && x.turma === r.turma).sort((a, b) => +a.nota - +b.nota);
       if (al.length) {
         td.append(mkEl('div', 'Em retake', 'pb-tdlab'));
-        const box = mkEl('div', null, 'pb-evstud');
-        al.forEach((x) => { const rs = PB.resOf(x); box.append(PB.nm(mkEl('span', (PB.resOk(rs) && +rs.nota_retake >= 8.5 ? '★ ' : '') + x.aluno + ' · ' + PB.nota(+x.nota) + (rs ? ' → retake ' + PB.nota(+rs.nota_retake) + (PB.resOk(rs) ? ' ✓' : '') : ''), 'pb-chip ' + (PB.resOk(rs) ? 'pb-b-ok' : 'pb-b-' + PB.faixa(+x.nota))), x)); });
-        td.append(box);
+        td.append(PB.cardGrid(al, { sm: true, nota: 'stage' }, 'pb-gsmall'));
       } else td.append(mkEl('div', 'Nenhum aluno em retake nesta turma. 🎉', 'pb-tdlab'));
       const apr = (dash.data('aprovados').data || []).filter((x) => x.teacher === prof && x.turma === r.turma).sort((a, b) => +b.nota - +a.nota);
       if (apr.length) {
         td.append(mkEl('div', `✓ ${apr.length} aprovado${apr.length === 1 ? '' : 's'} (★ = dentro do compromisso, nota 8,5 ou mais)`, 'pb-tdok'));
-        const box = mkEl('div', null, 'pb-evstud');
-        apr.forEach((x) => box.append(PB.nm(mkEl('span', (PB.comp(x) ? '★ ' : '') + x.aluno + ' · ' + PB.nota(+x.nota), 'pb-chip ' + (PB.comp(x) ? 'pb-b-star' : 'pb-b-ok')), x)));
-        td.append(box);
+        td.append(PB.cardGrid(apr, { sm: true, nota: 'stage' }, 'pb-gsmall'));
       } else if (r.aprovados) td.append(mkEl('div', `✓ ${r.aprovados} aprovado${r.aprovados === 1 ? '' : 's'}`, 'pb-tdok'));
       det.append(td);
       const toggle = () => { const open = det.hidden; det.hidden = !open; PB.openT[ok] = open; tr.classList.toggle('open', open); tr.setAttribute('aria-expanded', open ? 'true' : 'false'); };
@@ -1281,25 +1253,14 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     });
     tb.replaceChildren(...out);
   });
-  dash.draw('profTabela', (tb) => {
+  dash.draw('profTabela', (el) => {
     const d = dash.data('retakes');
     if (d.status === 'loading') return;
-    const one = (msg) => { const tr = mkEl('tr'); const td = mkEl('td', msg, 'pb-empty'); td.colSpan = 4; tr.append(td); tb.replaceChildren(tr); };
-    if (d.status !== 'ok') return one(d.status === 'error' ? 'Não foi possível carregar a lista de alunos.' : '—');
+    if (d.status !== 'ok') return el.replaceChildren(PB.emptyCard('Não foi possível carregar a lista de alunos.'));
     const prof = (dash.params() || {}).prof || '';
     const rows = d.data.filter((r) => r.teacher === prof).sort((a, b) => +a.nota - +b.nota);
-    if (!rows.length) return one('Nenhum aluno em retake com este teacher. 🎉');
-    tb.replaceChildren(...rows.map((r) => {
-      const n = +r.nota, f = PB.faixa(n);
-      const tr = mkEl('tr', null, f === 'critica' ? 'pb-crit' : '');
-      tr.dataset.key = encodeURIComponent(r.aluno);
-      const meter = mkEl('span', null, 'pb-meter'); const bar = mkEl('i');
-      bar.style.width = Math.max(4, n * 10) + '%'; bar.style.background = PB.faixaCor[f]; meter.append(bar);
-      const tdF = mkEl('td'); tdF.append(mkEl('span', PB.faixaNome[f], 'pb-badge pb-b-' + f), meter);
-      const rb = PB.resBadge(r); if (rb) tdF.replaceChildren(rb);
-      tr.append(PB.nm(mkEl('td', r.aluno), r), mkEl('td', r.turma), mkEl('td', PB.nota(n), 'pb-num'), tdF);
-      return tr;
-    }));
+    if (!rows.length) return el.replaceChildren(PB.emptyCard('Nenhum aluno em retake com este teacher. 🎉'));
+    el.replaceChildren(...rows.map((r) => PB.card(r, { nota: 'stage' })));
   });
   // ---- Erros por questão (clique no nome do aluno) ----
   PB.nm = (el, r) => { el.dataset.aluno = r.aluno; el.dataset.turma = r.turma; el.classList.add('pb-aname'); el.title = 'Ver detalhes do aluno'; return el; };
@@ -1427,16 +1388,10 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
   dash.draw('compLista', (el) => {
     const rows = compRows();
     if (!rows) return failMsg(el, 'Não foi possível carregar os aprovados.');
-    const card = (r, showTurma) => {
-      const c = mkEl('div', null, 'pb-ccard'); PB.nm(c, r);
-      const info = mkEl('div', null, 'pb-cinfo');
-      info.append(mkEl('div', r.aluno, 'pb-cname'), mkEl('div', (showTurma ? r.turma + ' · ' : '') + 'Teacher ' + r.teacher + (r.retake ? ' · nota do retake' : ''), 'pb-cmeta'));
-      c.append(mkEl('span', '★', 'pb-star'), info, mkEl('span', PB.nota(+r.nota), 'pb-cnota'));
-      return c;
-    };
+    const card = (r) => { const c = PB.card({ aluno: r.aluno, turma: r.turma }, { nota: r.retake ? 'retake' : 'stage' }); if (r.retake) { const nn = c.querySelector('.pb-gnota'); if (nn) { nn.textContent = PB.nota(+r.nota); nn.className = 'pb-gnota ok'; } } return c; };
     const byNota = (a, b) => +b.nota - +a.nota || a.aluno.localeCompare(b.aluno, 'pt-BR');
     if (PB.cmode === 'nota') {
-      const g = mkEl('div', null, 'pb-cgroup'); const grid = mkEl('div', null, 'pb-cgrid');
+      const g = mkEl('div', null, 'pb-cgroup'); const grid = mkEl('div', null, 'pb-ggrid');
       grid.append(...rows.slice().sort(byNota).map((r) => card(r, true)));
       g.append(grid); el.replaceChildren(g); return;
     }
@@ -1450,7 +1405,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       hb.append(mkEl('span', '▸', 'pb-caret'), mkEl('span', t), mkEl('small', `${v.length} ${v.length === 1 ? 'aluno' : 'alunos'} ★`), mkEl('em', open ? 'Fechar' : 'Ver alunos'));
       hb.onclick = () => { PB.copen[t] = !PB.copen[t]; dash.draw('compResumo'); dash.draw('compLista'); };
       h.append(hb);
-      const grid = mkEl('div', null, 'pb-cgrid'); grid.hidden = !open; grid.append(...v.sort(byNota).map((r) => card(r, false)));
+      const grid = mkEl('div', null, 'pb-ggrid'); grid.hidden = !open; grid.append(...v.sort(byNota).map((r) => card(r, false)));
       g.append(h, grid); return g;
     }));
   });
@@ -1470,7 +1425,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
   };
   dash.draw('retakeOkSub', (el) => {
     const R = dash.data('retakes'); if (R.status !== 'ok') return;
-    const p = PB.p(); const rows = R.data.filter((r) => PB.inTurma(r.turma, p));
+    const p = PB.p(); const rows = R.data.filter((r) => PB.inTurma(r.turma, p) && (!p.teacher || r.teacher === p.teacher));
     const ok = rows.filter((r) => PB.resOk(PB.resOf(r))).length;
     el.textContent = ok ? `${ok} já ${ok === 1 ? 'aprovado' : 'aprovados'} no retake` : 'farão a prova de sexta';
   });
@@ -1496,28 +1451,15 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     const nomes = { fez: 'Mostrando quem já fez o retake', ok: 'Mostrando os aprovados no retake', aguarda: 'Mostrando quem ainda vai fazer o retake', chamada2: 'Mostrando quem não atingiu a nota e fará a 2ª chamada do retake', saiu: 'Mostrando quem não fará o retake' };
     const info = document.getElementById('pb-rfil-info');
     if (info) { info.hidden = !f; info.replaceChildren(); if (f) { info.append(`${nomes[f]} (${rows.length}). `); const b = mkEl('button', 'Ver todos', 'pb-slink'); b.type = 'button'; b.onclick = () => { PB.rfil = ''; dash.draw('resKpis'); dash.draw('resTabela'); }; info.append(b); } }
-    if (!rows.length) { const tr = mkEl('tr'); const td = mkEl('td', 'Nenhum aluno neste grupo ainda.', 'pb-empty'); td.colSpan = 7; tr.append(td); tb.replaceChildren(tr); return; }
-    tb.replaceChildren(...rows.map((r) => {
-      const x = PB.resOf(r); const tr = mkEl('tr', null, PB.resOk(x) ? 'pb-rok' : PB.res2(x) ? 'pb-r2' : '');
-      const sit = mkEl('td');
-      const ad = PB.adiadoOf(r), sa = PB.saiuOf(r);
-      sit.append(sa ? mkEl('span', 'Não fará o retake · ' + (sa.obs || 'saiu da escola'), 'pb-badge pb-b-wait') : ad ? mkEl('span', 'Adiado' + (ad.obs ? ' · ' + ad.obs : ''), 'pb-badge pb-b-wait') : x ? mkEl('span', PB.resOk(x) ? '✓ Aprovado no retake' : PB.res2(x) ? 'Não atingiu · 2ª chamada do retake' : (x.situacao || 'Não aprovado'), 'pb-badge ' + (PB.resOk(x) ? 'pb-b-ok' : 'pb-b-fail')) : mkEl('span', 'Aguardando', 'pb-badge pb-b-wait'));
-      tr.append(PB.nm(mkEl('td', r.aluno), r), mkEl('td', r.turma), mkEl('td', r.teacher), mkEl('td', PB.nota(+r.nota), 'pb-num'), mkEl('td', x ? PB.nota(+x.nota_retake) : '—', 'pb-num' + (x ? ' pb-rnota' : '')), mkEl('td', x && x.data ? x.data.split('-').reverse().join('/') : '—'), sit);
-      return tr;
-    }));
+    if (!rows.length) return tb.replaceChildren(PB.emptyCard('Nenhum aluno neste grupo ainda.'));
+    tb.replaceChildren(...rows.map((r) => PB.card(r, { nota: PB.resOf(r) ? 'retake' : 'stage' })));
   });
 
   dash.draw('resMelhoria', (el) => {
     const X = dash.data('retake_resultados'), A = dash.data('aprovados'); if (X.status !== 'ok' || A.status !== 'ok') return;
     const rows = X.data.filter((x) => /melhor/i.test(x.situacao || '')).map((x) => ({ x, a: A.data.find((r) => r.aluno === x.aluno && r.turma === x.turma) })).filter((o) => o.a);
     const sec = document.getElementById('pb-res-melhoria'); if (sec) sec.hidden = !rows.length;
-    el.replaceChildren(...rows.map(({ x, a }) => {
-      const tr = mkEl('tr', null, 'pb-rok'); const sit = mkEl('td');
-      sit.append(mkEl('span', 'Já aprovado · fez para melhorar a nota', 'pb-badge pb-b-ok'));
-      if (+x.nota_retake >= 8.5) sit.append(' ', mkEl('span', '★ Compromisso', 'pb-badge pb-b-star'));
-      tr.append(PB.nm(mkEl('td', a.aluno), a), mkEl('td', a.turma), mkEl('td', a.teacher), mkEl('td', PB.nota(+a.nota), 'pb-num'), mkEl('td', PB.nota(+x.nota_retake), 'pb-num pb-rnota'), mkEl('td', x.data ? x.data.split('-').reverse().join('/') : '—'), sit);
-      return tr;
-    }));
+    el.replaceChildren(...rows.map(({ a }) => PB.card(a, { nota: 'stage' })));
   });
 
 
@@ -1544,6 +1486,49 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     ch2: ['2ª chamada do retake', 'fail'], rfail: ['Não atingiu no retake', 'fail'], aguarda: ['Aguardando retake', 'wait'],
     adiado: ['Retake adiado', 'grey'], saiu: ['Não fará o retake', 'grey'],
   })[r.st];
+
+  // card padrão de aluno (usado em todo o site)
+  PB.gFind = (r) => { const rows = PB.gRows() || []; return rows.find((x) => x.aluno === r.aluno && x.turma === r.turma); };
+  PB.card = (r0, opt) => {
+    opt = opt || {};
+    const r = (r0 && r0.st) ? r0 : (PB.gFind(r0) || { ...r0, tipo: 'rt', st: 'aguarda' });
+    const sm = !!opt.sm;
+    const cron = dash.data('cronograma').data || [], cont = dash.data('contatos').data || [], errs = dash.data('erros').data || [];
+    const hoje = new Date().toISOString().slice(0, 10);
+    const DD = { Segunda: 'seg', 'Terça': 'ter', Quarta: 'qua', Quinta: 'qui', Sexta: 'sex' };
+    const fd = (s) => s ? s.split('-').reverse().slice(0, 2).join('/') : '';
+    const c = mkEl('button', null, 'pb-gcard' + (sm ? ' sm' : '')); c.type = 'button'; PB.nm(c, r);
+    const [stl, stc] = PB.gStatus(r);
+    const head = mkEl('div', null, 'pb-ghead'); const hi = mkEl('div');
+    hi.append(mkEl('div', r.aluno, 'pb-gname'), mkEl('span', stl, 'pb-gst ' + stc));
+    head.append(mkEl('div', (r.aluno.trim()[0] || '?').toUpperCase(), 'pb-gav'), hi);
+    if (opt.nota) { const nv = opt.nota === 'retake' && r.x ? +r.x.nota_retake : +r.nota; head.append(mkEl('span', PB.nota(nv), 'pb-gnota ' + (r.tipo === 'ap' || (opt.nota === 'retake' && PB.resOk(r.x)) ? 'ok' : isNaN(nv) ? '' : PB.faixa(nv)))); }
+    const L = mkEl('div', null, 'pb-glines');
+    const line = (ic, ...parts) => { const d = mkEl('div'); d.append(mkEl('span', ic), mkEl('span')); d.lastChild.append(...parts); L.append(d); };
+    line('🏫', mkEl('b', r.turma), r.teacher ? ' · Teacher ' + r.teacher : '');
+    line('📝', 'Nota do Stage 2: ', mkEl('b', PB.nota(r.nota)));
+    if (r.tipo === 'rt') {
+      if (r.x) line('🔁', 'Retake: ', mkEl('b', PB.nota(+r.x.nota_retake)), r.x.data ? ' em ' + fd(r.x.data) : '');
+      else if (r.sa) line('🚫', r.sa.obs || 'Não fará o retake');
+      else if (r.ad) line('⏸️', 'Adiado' + (r.ad.obs ? ': ' + r.ad.obs : ''));
+      else if (!sm) line('⏳', 'Retake ainda não feito');
+    }
+    if (r.mel) line('🔁', 'Refez para melhorar: ', mkEl('b', PB.nota(+r.mel.nota_retake)), r.mel.data ? ' em ' + fd(r.mel.data) : '');
+    if (!sm) {
+      const aulas = cron.filter((c2) => { const so = c2.alunos ? c2.alunos.split(';').map((s) => s.trim()) : null; return so ? so.includes(r.aluno) : (r.tipo === 'rt' && c2.turma === r.turma); })
+        .filter((c2) => c2.data >= hoje && r.st !== 'saiu').sort((x, y) => x.data.localeCompare(y.data) || x.hora.localeCompare(y.hora));
+      if (aulas.length) { const n = aulas[0]; line('📅', 'Próxima: ', mkEl('b', `${n.atividade}`), ` · ${DD[n.dia] || n.dia} ${fd(n.data)} ${PB.hr(n.hora)}` + (n.teacher ? ' · ' + n.teacher : '')); }
+      const ct = cont.filter((x) => x.aluno === r.aluno && x.turma === r.turma);
+      if (ct.length) line('📞', `${ct.length} ${ct.length === 1 ? 'contato' : 'contatos'} com a família (último ${fd(ct.map((x) => x.data).sort().pop())})`);
+      const ex = errs.find((x) => x.aluno === r.aluno && x.turma === r.turma);
+      if (ex) line('❌', ex.total_questoes ? `${PB.parseErros(ex.erros).length} questões erradas de ${ex.total_questoes}` : 'Erros da prova cadastrados');
+    }
+    c.append(head, L);
+    if (!sm) { const foot = mkEl('div', null, 'pb-gfoot'); foot.append(mkEl('span', '🎓 Perfil do Aluno'), mkEl('em', 'Ver detalhes →')); c.append(foot); }
+    return c;
+  };
+  PB.cardGrid = (rows, opt, cls) => { const g = mkEl('div', null, 'pb-ggrid' + (cls ? ' ' + cls : '')); g.append(...rows.map((r) => PB.card(r, opt))); return g; };
+  PB.emptyCard = (msg) => mkEl('div', msg, 'pb-gempty');
   const gRedraw = () => { dash.draw('gestPills'); dash.draw('gestCards'); };
   dash.draw('gestTotal', (el) => {
     const rows = PB.gRows(); el.classList.remove('dash-skeleton'); if (!rows) return;
@@ -1584,37 +1569,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       .sort(sorters[g.ord] || nomeSort);
     const pages = Math.max(1, Math.ceil(list.length / g.per)); if (g.page >= pages) g.page = pages - 1;
     const slice = list.slice(g.page * g.per, (g.page + 1) * g.per);
-    const cron = dash.data('cronograma').data || [], cont = dash.data('contatos').data || [], errs = dash.data('erros').data || [];
-    const hoje = new Date().toISOString().slice(0, 10);
-    const DD = { Segunda: 'seg', 'Terça': 'ter', Quarta: 'qua', Quinta: 'qui', Sexta: 'sex' };
-    const fd = (s) => s ? s.split('-').reverse().slice(0, 2).join('/') : '';
-    const card = (r) => {
-      const c = mkEl('button', null, 'pb-gcard'); c.type = 'button'; PB.nm(c, r);
-      const [stl, stc] = PB.gStatus(r);
-      const head = mkEl('div', null, 'pb-ghead'); const hi = mkEl('div');
-      hi.append(mkEl('div', r.aluno, 'pb-gname'), mkEl('span', stl, 'pb-gst ' + stc));
-      head.append(mkEl('div', (r.aluno.trim()[0] || '?').toUpperCase(), 'pb-gav'), hi);
-      const L = mkEl('div', null, 'pb-glines');
-      const line = (ic, ...parts) => { const d = mkEl('div'); d.append(mkEl('span', ic), mkEl('span')); d.lastChild.append(...parts); L.append(d); };
-      line('🏫', mkEl('b', r.turma), r.teacher ? ' · Teacher ' + r.teacher : '');
-      line('📝', 'Nota do Stage 2: ', mkEl('b', r.nota === '' || isNaN(+r.nota) ? 'a confirmar' : PB.nota(+r.nota)));
-      if (r.tipo === 'rt') {
-        if (r.x) line('🔁', 'Retake: ', mkEl('b', PB.nota(+r.x.nota_retake)), r.x.data ? ' em ' + fd(r.x.data) : '');
-        else if (r.sa) line('🚫', r.sa.obs || 'Não fará o retake');
-        else if (r.ad) line('⏸️', 'Adiado' + (r.ad.obs ? ': ' + r.ad.obs : ''));
-        else line('⏳', 'Retake ainda não feito');
-      }
-      if (r.mel) line('🔁', 'Refez para melhorar: ', mkEl('b', PB.nota(+r.mel.nota_retake)), r.mel.data ? ' em ' + fd(r.mel.data) : '');
-      const aulas = cron.filter((c2) => { const so = c2.alunos ? c2.alunos.split(';').map((s) => s.trim()) : null; return so ? so.includes(r.aluno) : (r.tipo === 'rt' && c2.turma === r.turma); })
-        .filter((c2) => c2.data >= hoje && r.st !== 'saiu').sort((x, y) => x.data.localeCompare(y.data) || x.hora.localeCompare(y.hora));
-      if (aulas.length) { const n = aulas[0]; line('📅', 'Próxima: ', mkEl('b', `${n.atividade}`), ` · ${DD[n.dia] || n.dia} ${fd(n.data)} ${PB.hr(n.hora)}` + (n.teacher ? ' · ' + n.teacher : '')); }
-      const ct = cont.filter((x) => x.aluno === r.aluno && x.turma === r.turma);
-      if (ct.length) line('📞', `${ct.length} ${ct.length === 1 ? 'contato' : 'contatos'} com a família (último ${fd(ct.map((x) => x.data).sort().pop())})`);
-      const ex = errs.find((x) => x.aluno === r.aluno && x.turma === r.turma);
-      if (ex) line('❌', ex.total_questoes ? `${PB.parseErros(ex.erros).length} questões erradas de ${ex.total_questoes}` : 'Erros da prova cadastrados');
-      const foot = mkEl('div', null, 'pb-gfoot'); foot.append(mkEl('span', '🎓 Perfil do Aluno'), mkEl('em', 'Ver detalhes →'));
-      c.append(head, L, foot); return c;
-    };
+    const card = (r) => PB.card(r);
     if (!slice.length) el.replaceChildren(mkEl('div', 'Nenhum aluno encontrado com esses filtros.', 'pb-gempty'));
     else el.replaceChildren(...slice.map(card));
     const pg = document.getElementById('pb-gpager');
@@ -1670,26 +1625,9 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
     const groups = [];
     const group = (title, cards) => { if (!cards.length) return; const g = mk('div', null, 'pb-sgroup'); const grid = mk('div', null, 'pb-sgrid'); grid.append(...cards); g.append(mk('h3', `${title} (${cards.length})`), grid); groups.push(g); };
 
-    group('Alunos em retake', rets.filter((r) => has(r.aluno)).sort((a, b) => +a.nota - +b.nota).map((r) => {
-      const n = +r.nota, f = PB.faixa(n);
-      const c = mk('div', null, 'pb-scard'); const h = mk('div', null, 'pb-shead');
-      const info = mk('div'); const name = PB.nm(mk('div', null, 'pb-stitle'), r); name.append(hl(r.aluno));
-      info.append(name, mk('div', `${r.turma} · Teacher ${r.teacher}`, 'pb-smeta'));
-      const nota = mk('span', PB.nota(n), 'pb-snota'); nota.style.color = PB.faixaCor[f];
-      h.append(info, nota); c.append(h, PB.resBadge(r) || mk('span', PB.faixaNome[f], 'pb-badge pb-b-' + f));
-      cron.filter((s) => s.turma === r.turma).sort((a, b) => a.data.localeCompare(b.data) || a.hora.localeCompare(b.hora)).forEach((s) => c.append(sessLine(s, false)));
-      return c;
-    }));
-
+    group('Alunos em retake', rets.filter((r) => has(r.aluno)).sort((a, b) => +a.nota - +b.nota).map((r) => PB.card(r, { nota: PB.resOf(r) ? 'retake' : 'stage' })));
     const aprs = (dash.data('aprovados').data || []);
-    group('Alunos aprovados', aprs.filter((r) => has(r.aluno)).sort((a, b) => +b.nota - +a.nota).map((r) => {
-      const c = mk('div', null, 'pb-scard'); const h = mk('div', null, 'pb-shead');
-      const info = mk('div'); const name = PB.nm(mk('div', null, 'pb-stitle'), r); name.append(hl(r.aluno));
-      info.append(name, mk('div', `${r.turma} · Teacher ${r.teacher}`, 'pb-smeta'));
-      const nota = mk('span', PB.nota(+r.nota), 'pb-snota'); nota.style.color = '#16a34a';
-      h.append(info, nota); c.append(h, mk('span', PB.comp(r) ? '★ Dentro do compromisso' : 'Aprovado', 'pb-chip ' + (PB.comp(r) ? 'pb-b-star' : 'pb-b-ok')));
-      return c;
-    }));
+    group('Alunos aprovados', aprs.filter((r) => has(r.aluno)).sort((a, b) => +b.nota - +a.nota).map((r) => PB.card(r, { nota: 'stage' })));
 
     group('Teachers', profs.filter((p) => has(p.teacher)).map((p) => {
       const c = mk('div', null, 'pb-scard'); const h = mk('div', null, 'pb-shead');
@@ -1710,7 +1648,7 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
       const pct = +t.alunos ? Math.round((+t.retakes / +t.alunos) * 1000) / 10 : 0;
       c.append(name, mk('div', `${t.alunos} alunos · ${t.aprovados} aprovados · ${t.retakes} em retake (${PB.pct(pct)})`, 'pb-smeta'));
       const alunos = rets.filter((r) => r.turma === t.turma).sort((a, b) => +a.nota - +b.nota);
-      if (alunos.length) c.append(mk('div', 'Em retake: ' + alunos.map((r) => `${r.aluno} (${PB.nota(+r.nota)})`).join(', '), 'pb-smeta'));
+      if (alunos.length) { c.append(mk('div', 'Em retake:', 'pb-smeta')); c.append(PB.cardGrid(alunos, { sm: true, nota: 'stage' }, 'pb-gsmall')); }
       cron.filter((s) => s.turma === t.turma).sort((a, b) => a.data.localeCompare(b.data) || a.hora.localeCompare(b.hora)).forEach((s) => c.append(sessLine(s, false)));
       return c;
     }));
@@ -1758,16 +1696,10 @@ td.pb-aname:hover, .pb-stitle.pb-aname:hover { text-decoration-color: #22c55e; }
         const so = it.alunos ? it.alunos.split(';').map((s) => s.trim()).filter(Boolean) : null;
         const al = rets.filter((r) => r.turma === it.turma && (!so || so.includes(r.aluno))).sort((x, y) => +x.nota - +y.nota);
         if (so) {
-          const box = mk('div', null, 'pb-evstud');
-          al.forEach((r) => { const x = PB.resOf(r); box.append(PB.nm(mk('span', r.aluno + (x ? ' · retake ' + PB.nota(+x.nota_retake) : ' · ' + PB.nota(+r.nota)), 'pb-chip ' + (x ? 'pb-b-critica' : 'pb-b-' + PB.faixa(+r.nota))), r)); });
+          const box = PB.cardGrid(al, { sm: true, nota: 'stage' }, 'pb-gsmall pb-evcards');
           const seg = /^2ª/.test(it.atividade); body.append(mk('div', al.length + (al.length === 1 ? ' aluno' : ' alunos') + (seg ? ' na 2ª chamada' : ' nesta aula'), 'pb-evmeta'), box);
         } else if (al.length) {
-          const box = mk('div', null, 'pb-evstud');
-          al.forEach((r) => {
-            const f = PB.faixa(+r.nota);
-            const ch = mk('span', r.aluno + ' · ' + PB.nota(+r.nota), 'pb-chip pb-b-' + f);
-            box.append(ch);
-          });
+          const box = PB.cardGrid(al, { sm: true, nota: 'stage' }, 'pb-gsmall pb-evcards');
           body.append(mk('div', al.length + (al.length === 1 ? ' aluno em retake' : ' alunos em retake'), 'pb-evmeta'), box);
         } else body.append(mk('div', 'Nenhum aluno em retake nesta turma', 'pb-evnone'));
       } else {
